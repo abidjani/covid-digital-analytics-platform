@@ -1,0 +1,9 @@
+[project]
+name = "covid-digital-analytics-platform"
+version = "0.1.0"
+description = "COVID-19 Data Integration, Analysis, and Visualization Platform"
+requires-python = ">=3.12"
+
+authors = [
+    { name = "Abid Ullah" }
+]
