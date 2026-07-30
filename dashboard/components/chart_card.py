@@ -1,9 +1,9 @@
-from dash import html
+from dash import html, dcc
 
 from dashboard.utils.constants import *
 
 
-def chart_card(title, graph):
+def chart_card(title, graph, chart_name=None):
 
     return html.Div(
 
@@ -29,7 +29,45 @@ def chart_card(title, graph):
 
             ),
 
-            graph
+            graph,
+
+            html.Div(
+
+                dcc.Button(
+
+                    "💬 Add Comment",
+
+                    id={
+                        "type": "comment-button",
+                        "chart": chart_name or title
+                    },
+                    className="comment-button",
+
+                    n_clicks=0,
+
+                    style={
+                    "padding": "8px 16px",
+                    "borderRadius": "6px",
+                    "cursor": "pointer",
+                    "border": "1px solid #A6E22E",
+                    "backgroundColor": "transparent",
+                    "color": "#637A36",
+                    "fontWeight": "500"
+                }
+
+                ),
+
+                style={
+
+                    "display": "flex",
+
+                    "justifyContent": "flex-end",
+
+                    "marginTop": "15px"
+
+                }
+
+            )
 
         ],
 

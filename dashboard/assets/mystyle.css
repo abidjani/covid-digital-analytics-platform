@@ -133,3 +133,24 @@ body{
     }
 
 }
+
+
+/* ===========================
+   COMMENT BUTTON
+=========================== */
+
+.comment-button{
+    padding:8px 16px;
+    border:2px solid #A6E500;
+    border-radius:6px;
+    background:transparent;
+    color:#A6E500;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.comment-button:hover{
+    background:#A6E500!important;
+    color:black;
+}

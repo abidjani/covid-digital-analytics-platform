@@ -134,10 +134,11 @@ def layout():
 
                 [
 
-                    chart_card(
-                        "COVID Cases Trend",
-                        create_covid_cases_chart()
-                    ),
+                   chart_card(
+    "COVID Cases Trend",
+    create_covid_cases_chart(),
+    chart_name="COVID Cases Trend"
+),
 
                     chart_card(
                         "Vaccination Trend",
