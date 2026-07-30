@@ -19,7 +19,7 @@ def section_title(title, subtitle=None):
 
                 "fontSize": SECTION_TITLE_SIZE,
 
-                "fontWeight": "600",
+                "fontWeight": "500",
 
                 "margin": "0"
 
@@ -43,9 +43,9 @@ def section_title(title, subtitle=None):
 
                     "fontFamily": FONT_FAMILY,
 
-                    "fontSize": "14px",
+                    "fontSize": "8px",
 
-                    "marginTop": "6px",
+                    "marginTop": "3px",
 
                     "marginBottom": "0"
 
@@ -61,9 +61,9 @@ def section_title(title, subtitle=None):
 
         style={
 
-            "marginTop": "20px",
+            "marginTop": "10",
 
-            "marginBottom": "20px"
+            "marginBottom": "10"
 
         }
 

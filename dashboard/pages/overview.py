@@ -39,7 +39,7 @@ def layout():
             # KPI SECTION
             # ======================================================
 
-            section_title("Key Performance Indicators"),
+            # section_title("Key Performance Indicators"),
 
             html.Div(
 

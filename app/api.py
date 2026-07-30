@@ -1,8 +1,14 @@
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.encoders import jsonable_encoder
-from app.services import load_data
-from typing import Optional
 
+from typing import Optional
+from app.services import (
+    load_data,
+    create_comment,
+    get_comments
+)
+
+from app.models.comment import CommentCreate
 router = APIRouter()
 
 
@@ -151,3 +157,18 @@ def filter_analytics(
         "records": len(df),
         "data": df.to_dict(orient="records")
     }
+
+@router.post("/comments")
+def add_comment(comment: CommentCreate):
+    """
+    Create a new dashboard comment.
+    """
+    return create_comment(comment)
+
+
+@router.get("/comments")
+def list_comments():
+    """
+    Return all dashboard comments.
+    """
+    return get_comments()

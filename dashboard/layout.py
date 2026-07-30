@@ -21,7 +21,7 @@ layout = html.Div(
 
             style={
                 "flex": "1",
-                "padding": "40px"
+                "padding": "10px"
             },
 
             children=[

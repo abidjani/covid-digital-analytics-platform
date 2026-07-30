@@ -1,5 +1,6 @@
 from dashboard.components.graph import dashboard_graph
 from dashboard.utils.chart_style import apply_chart_theme
+import plotly.graph_objects as go
 
 import plotly.express as px
 
@@ -59,44 +60,113 @@ def style_chart(fig, height=380):
 # ==========================================================
 # CYBER INCIDENTS TREND
 # ==========================================================
-
 def create_cyber_trend_chart():
 
     data = get_monthly_incidents()
 
-    fig = px.line(
+    fig = go.Figure()
 
-        data,
-
-        x="DATE",
-
-        y="TOTAL_INCIDENTS",
-
-        line_shape="spline"
-
+    # ======================================
+    # Monthly Incidents (Blue Bars)
+    # ======================================
+    fig.add_bar(
+        x=data["DATE"],
+        y=data["TOTAL_INCIDENTS"],
+        name="Monthly Incidents",
+        marker=dict(
+            color="rgba(79,195,247,0.45)",
+            line=dict(
+                color="#4FC3F7",
+                width=1.2
+            )
+        ),
+        hovertemplate="<b>%{x|%b %Y}</b><br><b>%{y:,.0f}</b> Incidents<extra></extra>"
     )
 
-    fig.update_traces(
+    # ======================================
+    # Trend Glow
+    # ======================================
+    fig.add_scatter(
+        x=data["DATE"],
+        y=data["TOTAL_INCIDENTS"],
+        mode="lines",
+        line=dict(
+            color="rgba(166,226,46,0.18)",
+            width=10,
+            shape="spline"
+        ),
+        hoverinfo="skip",
+        showlegend=False
+    )
 
-        line=dict(width=4),
+    # ======================================
+    # Trend Line (Green)
+    # ======================================
+    fig.add_scatter(
+        x=data["DATE"],
+        y=data["TOTAL_INCIDENTS"],
+        mode="lines+markers",
+        name="Trend",
+        line=dict(
+            color="#A6E22E",
+            width=4,
+            shape="spline"
+        ),
+        marker=dict(
+            size=8,
+            color="#A6E22E",
+            line=dict(
+                color="white",
+                width=1.5
+            )
+        ),
+        hovertemplate="<b>%{x|%b %Y}</b><br><b>%{y:,.0f}</b> Trend<extra></extra>"
+    )
 
-        hovertemplate="<b>%{x}</b><br>%{y:,.0f} Incidents<extra></extra>"
+    # ======================================
+    # Peak Annotation
+    # ======================================
+    peak = data.loc[data["TOTAL_INCIDENTS"].idxmax()]
 
+    fig.add_annotation(
+        x=peak["DATE"],
+        y=peak["TOTAL_INCIDENTS"],
+        text=f"<b>Peak</b><br>{peak['TOTAL_INCIDENTS']:,.0f}",
+        showarrow=True,
+        arrowhead=2,
+        ax=40,
+        ay=-40,
+        arrowcolor="#4FC3F7",
+        bgcolor="rgba(20,20,20,0.95)",
+        bordercolor="#4FC3F7",
+        borderwidth=1,
+        font=dict(
+            color="white",
+            size=11
+        )
     )
 
     fig.update_layout(
-
         xaxis_title=None,
-
-        yaxis_title="Incidents"
-
+        yaxis_title="Incidents",
+        bargap=0.35,
+        hovermode="x unified",
+        legend=dict(
+            orientation="h",
+            y=1.05,
+            x=1,
+            xanchor="right",
+            font=dict(size=11)
+        )
+        
     )
+    fig.update_yaxes(
+    dtick=10
+)
 
     style_chart(fig, 450)
 
     return dashboard_graph(fig)
-
-
 # ==========================================================
 # TOP INCIDENTS
 # ==========================================================

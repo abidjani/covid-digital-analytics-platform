@@ -11,7 +11,7 @@ def kpi_card(title, value, change=None):
             title,
             style={
                 "color": "#A8A8B3",
-                "fontSize": "14px",
+                "fontSize": "15px",
                 "margin": "0"
             }
         ),
@@ -19,10 +19,10 @@ def kpi_card(title, value, change=None):
         html.H2(
             value,
             style={
-                "marginTop": "12px",
+                "marginTop": "6px",
                 "marginBottom": "0",
-                "fontSize": "22px",
-                "fontWeight": "700",
+                "fontSize": "16px",
+                "fontWeight": "600",
                 "color": "#FFFFFF"
             }
         )
@@ -51,11 +51,12 @@ def kpi_card(title, value, change=None):
 
         style={
     "backgroundColor": "#1A1A1D",
-    "border": "1px solid #2C2C30",
+    "border": "1px solid rgba(166,226,46,0.18)",
     "borderRadius": "14px",
-    "padding": "22px",
+    "padding": "16px 18px",
     "width": "100%",
     "boxSizing": "border-box",
-    "transition": "0.2s ease"
+    "transition": "all 0.25s ease",
+    "boxShadow": "0 0 8px rgba(166,226,46,0.05)"
 }
     )

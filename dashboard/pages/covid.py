@@ -39,7 +39,7 @@ def layout():
             # KPI SECTION
             # ======================================================
 
-            section_title("Key Performance Indicators"),
+            # section_title("Key Performance Indicators"),
 
             html.Div(
 
@@ -95,7 +95,7 @@ def layout():
             # MONTHLY CASES (FULL WIDTH)
             # ======================================================
 
-            section_title("COVID Trends"),
+            # section_title("COVID Trends"),
 
             chart_card(
                 "Monthly New Cases",
