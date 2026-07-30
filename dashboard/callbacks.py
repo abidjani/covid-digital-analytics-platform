@@ -103,10 +103,10 @@ def comment_modal(
 
         try:
             response = requests.post(
-                "http://127.0.0.1:8000/comments",
-                json=payload,
-                timeout=10,
-            )
+    "http://api:8000/comments",
+    json=payload,
+    timeout=10,
+)
 
             response.raise_for_status()
 

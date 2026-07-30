@@ -1,28 +1,113 @@
-# COVID-19 Digital Behavior & Cybersecurity Analytics Platform
+# COVID Digital Analytics Platform
 
-## Project Overview
+This project was developed as part of my Data Engineering studies. The goal of the project is to collect, process, analyze, and visualize COVID-19 data using different data engineering tools.
 
-This project analyzes the relationship between COVID-19 trends, digital entertainment behavior, and cybersecurity activity in Stockholm.
+The project includes an ETL pipeline, interactive dashboard, REST API, and MongoDB integration. Everything runs using Docker containers.
 
-The platform integrates multiple datasets using Snowflake and Python, performs ETL with PySpark, exposes data through FastAPI, stores user annotations in MongoDB, and visualizes insights using Dash & Plotly.
+## Technologies used in this project are: 
+•	Python
+•	FastAPI
+•	Dash & Plotly
+•	PySpark
+•	Snowflake
+•	MongoDB
+•	Docker
+•	Docker Compose
+•	Pandas
 
----
 
-## Technologies
+## Project Structure:
+covid-digital-analytics-platform
+│
+├── app/
+│   ├── database/
+│   ├── models/
+│   ├── api.py
+│   ├── main.py
+│   └── services.py
+│
+├── dashboard/
+│   ├── assets/
+│   ├── charts/
+│   ├── components/
+│   ├── pages/
+│   ├── utils/
+│   ├── app.py
+│   ├── callbacks.py
+│   └── layout.py
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── etl/
+│   ├── extract.py
+│   ├── transform.py
+│   ├── validate.py
+│   ├── load.py
+│   ├── pipeline.py
+│   ├── spark_session.py
+│   └── main.py
+│
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── Dockerfile.api
+├── Dockerfile.dashboard
+├── pyproject.toml
+├── requirements.txt
+└── README.md
 
-- Python
-- Snowflake
-- Snowpark
-- PySpark
-- FastAPI
-- MongoDB
-- Dash
-- Plotly
-- Docker
-- Git
+## Main Features
+•	Interactive dashboard
+•	COVID-19 analytics
+•	ETL pipeline using PySpark
+•	REST API with FastAPI
+•	MongoDB integration
+•	Data visualization using Plotly
+•	Docker support
 
----
+## Requirements: 
+Before running the project, install:
+•	Docker Desktop
+•	Git (optional)
 
-## Project Status
+## Run the Project
+Clone the repository:
+git clone https://github.com/abidjani/covid-digital-analytics-platform
 
-🚧 Under Development
+## Go to the project folder:
+cd covid-digital-analytics-platform
+
+## to Start all services just type in your terminal:
+docker compose up --build
+
+The first build may take a few minutes.
+________________________________________
+
+## Open the Application
+Dashboard
+http://localhost:8050
+
+## FastAPI Documentation
+http://localhost:8000/docs
+
+## Docker Containers:
+The project uses three containers:
+•	Dashboard
+•	FastAPI
+•	MongoDB
+Docker Compose starts and connects all containers automatically.
+
+## Author
+Abid Ullah
+Accenture Modern Data Engineer Bootcamp Student 
+Riga, Latvia
+
+## License
+This project was created for educational purposes.
+
+
+
+

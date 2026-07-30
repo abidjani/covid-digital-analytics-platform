@@ -33,7 +33,7 @@ def chart_card(title, graph, chart_name=None):
 
             html.Div(
 
-                dcc.Button(
+                html.Button(
 
                     "💬 Add Comment",
 

@@ -9,6 +9,9 @@ from dashboard.pages import (
     cybercrime,
 )
 
+
+
+
 app = Dash(
     __name__,
     suppress_callback_exceptions=True,
@@ -173,4 +176,8 @@ app.layout = html.Div(
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=8050,
+        debug=True,
+    )
