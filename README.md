@@ -103,9 +103,11 @@ http://localhost:8000/docs
 
 ## Docker Containers:
 The project uses three containers:
+```txt
 •	Dashboard
 •	FastAPI
 •	MongoDB
+```
 Docker Compose starts and connects all containers automatically.
 
 ## Author
