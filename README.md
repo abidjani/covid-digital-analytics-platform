@@ -5,6 +5,7 @@ This project was developed as part of my Data Engineering studies. The goal of t
 The project includes an ETL pipeline, interactive dashboard, REST API, and MongoDB integration. Everything runs using Docker containers.
 
 ## Technologies used in this project are: 
+```txt
 •	Python
 •	FastAPI
 •	Dash & Plotly
@@ -15,7 +16,7 @@ The project includes an ETL pipeline, interactive dashboard, REST API, and Mongo
 •	Docker Compose
 •	Pandas
 
-
+```
 ## Project Structure:
 ```text
 
