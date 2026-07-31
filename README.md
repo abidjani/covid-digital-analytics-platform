@@ -77,9 +77,10 @@ covid-digital-analytics-platform
 
 ## Requirements: 
 Before running the project, install:
+```txt
 •	Docker Desktop
 •	Git (optional)
-
+```
 ## Run the Project
 Clone the repository:
 git clone https://github.com/abidjani/covid-digital-analytics-platform
