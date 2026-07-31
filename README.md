@@ -17,6 +17,8 @@ The project includes an ETL pipeline, interactive dashboard, REST API, and Mongo
 
 
 ## Project Structure:
+```text
+
 covid-digital-analytics-platform
 │
 ├── app/
@@ -59,7 +61,10 @@ covid-digital-analytics-platform
 ├── requirements.txt
 └── README.md
 
+```
+
 ## Main Features
+```
 •	Interactive dashboard
 •	COVID-19 analytics
 •	ETL pipeline using PySpark
@@ -67,6 +72,7 @@ covid-digital-analytics-platform
 •	MongoDB integration
 •	Data visualization using Plotly
 •	Docker support
+```
 
 ## Requirements: 
 Before running the project, install:
